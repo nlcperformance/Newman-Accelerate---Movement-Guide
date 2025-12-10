@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The ACE Armory: Movement Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;500;700&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Palette: Tech Gold, Armor Steel, Signal Red -->
+    <!-- Hex: #0F172A (Bg), #1E293B (Card), #F59E0B (Gold), #EF4444 (Red) -->
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'teko': ['Teko', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        ace: {
+                            bg: '#0F172A',
+                            card: '#1E293B',
+                            gold: '#F59E0B',
+                            red: '#EF4444',
+                            text: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #0F172A; color: #E2E8F0; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            height: 250px;
+        }
+        .neon-gold { text-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+        .neon-red { text-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+        
+        /* Custom Cards */
+        .tech-card {
+            border-left: 4px solid #F59E0B;
+            transition: transform 0.2s;
+        }
+        .tech-card:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="font-roboto leading-relaxed">
+
+    <!-- HERO SECTION -->
+    <header class="bg-gray-900 p-8 border-b border-gray-800 text-center">
+        <h1 class="font-teko text-6xl text-white neon-gold uppercase tracking-widest mb-2">THE ACE ARMORY</h1>
+        <p class="text-xl text-ace-gold font-light tracking-wide">Technical Guide & Movement Cues</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-16">
+
+        <!-- SECTION 1: THE CODE (Tempo & RPE) -->
+        <section>
+            <h2 class="font-teko text-4xl text-white mb-8 border-l-4 border-white pl-4">01. The Code</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- TEMPO CARD -->
+                <div class="bg-ace-card p-6 rounded-xl border border-gray-700">
+                    <h3 class="text-ace-gold font-bold text-2xl mb-2">Tempo: 3 - 0 - 1 - 0</h3>
+                    <p class="text-sm text-gray-400 mb-4">Phase 1 requires strictly controlled reps. Do not bounce.</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="tempoChart"></canvas>
+                    </div>
+                    
+                    <div class="grid grid-cols-4 gap-2 mt-4 text-center text-xs font-mono">
+                        <div class="bg-gray-800 p-2 rounded">
+                            <span class="block text-ace-gold font-bold text-lg">3s</span>
+                            DOWN (Eccentric)
+                        </div>
+                        <div class="bg-gray-800 p-2 rounded">
+                            <span class="block text-gray-400 font-bold text-lg">0s</span>
+                            PAUSE (Bottom)
+                        </div>
+                        <div class="bg-gray-800 p-2 rounded">
+                            <span class="block text-ace-red font-bold text-lg">1s</span>
+                            UP (Concentric)
+                        </div>
+                        <div class="bg-gray-800 p-2 rounded">
+                            <span class="block text-gray-400 font-bold text-lg">0s</span>
+                            RESET (Top)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RPE CARD -->
+                <div class="bg-ace-card p-6 rounded-xl border border-gray-700">
+                    <h3 class="text-ace-red font-bold text-2xl mb-2">RPE: Reps In Reserve</h3>
+                    <p class="text-sm text-gray-400 mb-4">How hard should it feel? Be honest.</p>
+                    
+                    <div class="space-y-4">
+                        <!-- RPE 10 -->
+                        <div class="flex items-center">
+                            <div class="w-16 font-teko text-2xl text-ace-red">RPE 10</div>
+                            <div class="flex-1 bg-gray-800 h-4 rounded-full overflow-hidden mx-4">
+                                <div class="bg-ace-red h-full w-full"></div>
+                            </div>
+                            <div class="w-24 text-xs text-right">0 Reps Left (Failure)</div>
+                        </div>
+                        <!-- RPE 9 -->
+                        <div class="flex items-center">
+                            <div class="w-16 font-teko text-2xl text-orange-500">RPE 9</div>
+                            <div class="flex-1 bg-gray-800 h-4 rounded-full overflow-hidden mx-4">
+                                <div class="bg-orange-500 h-full w-[90%]"></div>
+                            </div>
+                            <div class="w-24 text-xs text-right">1 Rep Left</div>
+                        </div>
+                        <!-- RPE 8 -->
+                        <div class="flex items-center">
+                            <div class="w-16 font-teko text-2xl text-ace-gold">RPE 8</div>
+                            <div class="flex-1 bg-gray-800 h-4 rounded-full overflow-hidden mx-4">
+                                <div class="bg-ace-gold h-full w-[80%]"></div>
+                            </div>
+                            <div class="w-24 text-xs text-right">2 Reps Left (Target)</div>
+                        </div>
+                        <!-- RPE 7 -->
+                        <div class="flex items-center">
+                            <div class="w-16 font-teko text-2xl text-yellow-300">RPE 7</div>
+                            <div class="flex-1 bg-gray-800 h-4 rounded-full overflow-hidden mx-4">
+                                <div class="bg-yellow-300 h-full w-[70%]"></div>
+                            </div>
+                            <div class="w-24 text-xs text-right">3 Reps Left (Clean)</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-gray-900 rounded text-sm text-gray-300 border-l-2 border-ace-gold">
+                        <strong>Rule:</strong> If your technique breaks down, the set is over. That is technical failure.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE ARMOR (Robustness) -->
+        <section>
+            <h2 class="font-teko text-4xl text-white mb-8 border-l-4 border-ace-gold pl-4">02. The Armor</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Iron Shank -->
+                <div class="bg-ace-card p-6 rounded-lg tech-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-white font-bold text-xl">🛡️ The Iron Shank</h3>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-400">Lower Limb</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">Protecting shins, ankles, and knees from impact.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-3">
+                            <span class="text-ace-gold font-bold">Tibialis Raise:</span>
+                            <span class="text-gray-300">Lean butt against wall. Legs straight. Lift toes to shins hard. Hold 1s. Lower slow. Feel the burn in the front of shin.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-ace-gold font-bold">Spanish Squat:</span>
+                            <span class="text-gray-300">Heavy band behind knees. Sit back like a chair. Shin stays vertical. Hold for 45s. Patellar tendon health.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Shoulder Armor -->
+                <div class="bg-ace-card p-6 rounded-lg tech-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-white font-bold text-xl">🦾 Shoulder Armor</h3>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-400">Upper Limb</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">Bulletproofing the rotator cuff for contact.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-3">
+                            <span class="text-ace-gold font-bold">Y-T-W:</span>
+                            <span class="text-gray-300">Lay on chest. Thumbs up. Lift arms in Y shape, then T shape, then W shape. Squeeze shoulder blades together, not up to ears.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-ace-gold font-bold">KB Halo:</span>
+                            <span class="text-gray-300">Hold KB upside down by horns. Circle tightly around head. Keep ribs down. Do not let head bobble.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: SPEED & PLYO -->
+        <section>
+            <h2 class="font-teko text-4xl text-white mb-8 border-l-4 border-ace-red pl-4">03. Speed Mechanics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Pogo Jumps -->
+                <div class="bg-ace-card p-6 rounded-lg border-t-4 border-ace-red">
+                    <h3 class="text-white font-bold text-lg mb-2">🐇 Pogo Jumps</h3>
+                    <p class="text-xs text-gray-400 mb-4">Focus: Stiffness & Ankle Pop</p>
+                    <ul class="text-sm text-gray-300 list-disc pl-4 space-y-2">
+                        <li>Keep knees almost straight (stiff).</li>
+                        <li>All movement comes from ankles.</li>
+                        <li>Hands on hips or swing naturally.</li>
+                        <li>Imagine the floor is hot lava.</li>
+                    </ul>
+                </div>
+
+                <!-- A-Skip -->
+                <div class="bg-ace-card p-6 rounded-lg border-t-4 border-ace-red">
+                    <h3 class="text-white font-bold text-lg mb-2">🏃‍♀️ A-Skip</h3>
+                    <p class="text-xs text-gray-400 mb-4">Focus: Rhythm & Posture</p>
+                    <ul class="text-sm text-gray-300 list-disc pl-4 space-y-2">
+                        <li>Tall torso. "String pulling head up."</li>
+                        <li>Punch the knee up, toe up.</li>
+                        <li>Strike the ground directly under hips.</li>
+                        <li>Sound should be a crisp "Pop-Pop."</li>
+                    </ul>
+                </div>
+
+                <!-- Broad Jump -->
+                <div class="bg-ace-card p-6 rounded-lg border-t-4 border-ace-red">
+                    <h3 class="text-white font-bold text-lg mb-2">🚀 Broad Jump</h3>
+                    <p class="text-xs text-gray-400 mb-4">Focus: Horizonal Power</p>
+                    <ul class="text-sm text-gray-300 list-disc pl-4 space-y-2">
+                        <li>Load hips back, throw arms back.</li>
+                        <li>Explode out at 45 degrees.</li>
+                        <li><strong>STICK</strong> the landing. No shuffle.</li>
+                        <li>Land soft (Ninja landing).</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: CONDITIONING ZONES -->
+        <section>
+            <h2 class="font-teko text-4xl text-white mb-8 border-l-4 border-blue-500 pl-4">04. The Engine</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Zone 2 -->
+                <div class="bg-ace-card p-6 rounded-xl border border-blue-900">
+                    <h3 class="text-blue-400 font-bold text-2xl mb-2">Zone 2: The Base</h3>
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-blue-900 text-blue-200 text-xs px-2 py-1 rounded">Phase 1 Priority</span>
+                        <span class="bg-blue-900 text-blue-200 text-xs px-2 py-1 rounded">30-45 Mins</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Used to build heart size and capillary density without fatigue.</p>
+                    
+                    <div class="bg-gray-900 p-4 rounded border-l-2 border-blue-500">
+                        <h4 class="text-white font-bold text-sm">The "Talk Test"</h4>
+                        <p class="text-sm text-gray-400 mt-1">You must be able to speak a full sentence (10-15 words) through your nose without gasping for air. If you have to mouth breathe, you are going too fast.</p>
+                    </div>
+                </div>
+
+                <!-- RSA -->
+                <div class="bg-ace-card p-6 rounded-xl border border-red-900">
+                    <h3 class="text-red-400 font-bold text-2xl mb-2">RSA: Repeat Sprint</h3>
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-red-900 text-red-200 text-xs px-2 py-1 rounded">Phase 4 Priority</span>
+                        <span class="bg-red-900 text-red-200 text-xs px-2 py-1 rounded">Max Effort</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Used to simulate match demands. High intensity, incomplete recovery.</p>
+                    
+                    <div class="bg-gray-900 p-4 rounded border-l-2 border-red-500">
+                        <h4 class="text-white font-bold text-sm">The "Drop Off" Rule</h4>
+                        <p class="text-sm text-gray-400 mt-1">The goal is to keep every sprint within 5% of your best time. If you slow down significantly, the session quality is lost.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-8 text-gray-600 text-sm border-t border-gray-800 mt-16 bg-black">
+        <p>The ACE Armory | Technical Reference | Developed by nlcperformance</p>
+    </footer>
+
+    <!-- CHART JS -->
+    <script>
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Roboto', sans-serif";
+        
+        // TEMPO VISUALIZATION
+        const ctxTempo = document.getElementById('tempoChart').getContext('2d');
+        new Chart(ctxTempo, {
+            type: 'line',
+            data: {
+                labels: ['Start', '1s', '2s', '3s (Bottom)', 'Up', 'Reset'],
+                datasets: [{
+                    label: 'Bar Path / Tension',
+                    data: [100, 75, 50, 25, 100, 100],
+                    borderColor: '#F59E0B',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.1,
+                    pointBackgroundColor: '#fff',
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { display: false, min: 0, max: 110 },
+                    x: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false }
+                },
+                animation: { duration: 2000, loop: true }
+            }
+        });
+    </script>
+</body>
+</html>
